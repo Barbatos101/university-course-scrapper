@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Course Details - University Course Scraper{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📚 Course Information Extracted</h4>
+                <small>From: {{ university_url }}</small>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Search Query:</strong> {{ course_query }}
+                    <br>
+                    <strong>Extraction Status:</strong> {{ course_data.extraction_status }}
+                    <br>
+                    <strong>Pages Processed:</strong> {{ course_data.pages_processed }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Course Name -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">🎓 Course Name</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.course_name }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Course Duration -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">⏱️ Duration</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.course_duration }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Fee Details -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">💰 Fee Details</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.fee_details }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scholarship Details -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">🎯 Scholarships</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.scholarship_details }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Eligibility Criteria -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">📋 Eligibility Criteria</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.eligibility_criteria }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Prerequisites -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">📚 Prerequisites</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.prerequisites }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Application Deadlines -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">📅 Application Deadlines</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.application_deadlines }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contact Information -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">📞 Contact Information</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.contact_information }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Course Description -->
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">📖 Course Description</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{ course_data.course_description }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row">
+    <div class="col-md-12 text-center">
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg me-3">
+            🔍 Search Another Course
+        </a>
+        <button onclick="window.print()" class="btn btn-secondary btn-lg">
+            🖨️ Print Results
+        </button>
+    </div>
+</div>
+{% endblock %}
